@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="薪火——中华非物质文化遗产展示馆：剪纸、苏绣、蜀绣、木雕、皮影、傩戏、青瓷、昆曲等国家级非遗项目的科普图文展示。">
+<meta name="keywords" content="非物质文化遗产,非遗,剪纸,苏绣,蜀绣,木雕,皮影,傩戏,脸谱,木偶,舞龙,昆曲,传统文化">
+<title>薪火 · 中华非物质文化遗产展示馆</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'12'%20fill%3D'%23B23A2C'/%3E%3Ctext%20x%3D'32'%20y%3D'45'%20font-size%3D'38'%20text-anchor%3D'middle'%20fill%3D'%23C6A968'%20font-family%3D'serif'%20font-weight%3D'bold'%3E%E8%96%AA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="cloud-texture" aria-hidden="true"></div>
+<div class="curtain" id="curtain" aria-hidden="true">
+  <span class="cur-panel cur-a"></span>
+  <span class="cur-panel cur-b"></span>
+</div>
+
+<!-- 骨架屏：首屏加载占位 -->
+<div class="skeleton" id="skeleton" aria-hidden="true">
+  <div class="sk-inner">
+    <div class="sk-top"></div>
+    <div class="sk-lines"><span class="sk-line w55"></span><span class="sk-line w85"></span></div>
+    <div class="sk-cards"><i></i><i></i><i></i><i></i></div>
+  </div>
+</div>
+
+<!-- 自定义光标 -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <span class="cursor-ring"></span>
+  <span class="cursor-dot"></span>
+</div>
+
+<!-- ===================== 导航 ===================== -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="#/" aria-label="返回首页">
+      <span class="brand-seal">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#C6A968" stroke-width="1.2"/><rect x="13" y="13" width="22" height="22" rx="5" fill="#B23A2C"/><path d="M24 17.5c1.9 2.9 4.4 4.7 4.4 8a4.4 4.4 0 0 1-8.8 0c0-1.5.8-2.7 1.6-3.9.2 1.3 1 2 1.7 2 .4-2 1-4.1 1.1-6.1z" stroke="#D8C494" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 30.5a2.6 2.6 0 0 1-2.6-2.6c0-1.5.9-2.5 1.7-3.6.2 1 .8 1.6.9 2 .4-1.1.8-2.3 1.1-3.4.7 1 1.5 1.9 1.5 3.4A2.6 2.6 0 0 1 24 30.5z" fill="#C6A968"/></svg>
+      </span>
+      <span class="brand-text"><strong>薪火非遗馆</strong><small>INTANGIBLE CULTURAL HERITAGE</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#/" data-route="home" class="active">首页</a></li>
+        <li><a href="#/craft" data-route="craft">非遗工艺</a></li>
+        <li><a href="#/folk" data-route="folk">民俗演艺</a></li>
+        <li><a href="#/catalog" data-route="catalog">名录清单</a></li>
+        <li><a href="#/encyclopedia" data-route="encyclopedia">非遗百科</a></li>
+        <li><a href="#/news" data-route="news">资讯动态</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== 视图：首页 ===================== -->
+<main class="view active" id="view-home">
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" data-parallax="0.16"><img src="images/banner-new.jpg" alt="水墨青绿山峦、青瓷瓶与丝线刺绣纹样的非遗主题横幅"></div>
+    <div class="hero-veil"></div>
+    <div class="hero-inner">
+      <span class="hero-eyebrow">A Living Heritage · 活态传承</span>
+      <h1 class="hero-title">千年文脉<br><span class="gold">生生不息</span></h1>
+      <p class="hero-sub">从一针一线的绣品，到一唱一和的戏台；非物质文化遗产是世代相传、至今仍在鲜活生长的文化记忆。走进这座线上非遗馆，触摸千年文脉的温度。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary magnetic" href="#/craft">走进非遗 <span class="arr">→</span></a>
+        <a class="btn btn-ghost magnetic" href="#/catalog">浏览名录 <span class="arr">→</span></a>
+      </div>
+    </div>
+    <div class="hero-side">匠作千年 · 代代相传</div>
+    <div class="hero-scroll"><span>SCROLL</span><span class="line"></span></div>
+  </section>
+
+  <!-- 无缝跑马灯：十大门类 -->
+  <div class="marquee" aria-label="国家级非遗十大门类">
+    <div class="marquee-track" id="marqueeTrack">
+      <div class="mq-group">
+        <span>民间文学</span><i></i><span>传统音乐</span><i></i><span>传统舞蹈</span><i></i><span>传统戏剧</span><i></i><span>曲艺</span><i></i><span>传统体育、游艺与杂技</span><i></i><span>传统美术</span><i></i><span>传统技艺</span><i></i><span>传统医药</span><i></i><span>民俗</span><i></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- 引言 + 统计 -->
+  <section class="section" id="intro">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">About Heritage</span>
+        <div class="head-row"><span class="sec-no">01</span><h2>何为非物质文化遗产</h2></div>
+        <div class="divider"></div>
+      </div>
+      <p class="intro-text reveal d1">
+        <span class="lead">“非遗”是各族人民世代相传、并视为其文化遗产组成部分的各种传统文化表现形式。</span>
+        它包括传统口头文学及其载体语言，传统美术、书法、音乐、舞蹈、戏剧、曲艺和杂技，传统技艺、医药和历法，传统礼仪、节庆等民俗，以及传统体育和游艺等。我国已建立国家、省、市、县四级代表性项目名录体系，让古老技艺在当代继续传承。
+      </p>
+      <div class="stats">
+        <div class="stat reveal d1"><b data-count="10">10</b><span>国家级名录门类</span></div>
+        <div class="stat reveal d2"><b data-count="1557">1557</b><span>国家级代表性项目</span></div>
+        <div class="stat reveal d3"><b data-count="45">45</b><span>列入联合国教科文组织名录名册</span></div>
+        <div class="stat reveal d4"><b data-count="3994">3994</b><span>国家级代表性传承人</span></div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- 聚光灯精选卡片 -->
+  <section class="section" id="featured">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Featured</span>
+        <div class="head-row"><span class="sec-no">02</span><h2>指尖上的非遗</h2></div>
+        <p>四张精选卡片分别指向对应展示板块，悬停可见聚光灯跟随；点击进入图文详情。</p>
+        <div class="divider"></div>
+      </div>
+      <div class="card-grid">
+        <a class="card reveal d1" href="#/craft#papercut" data-project="papercut">
+          <div class="card-img"><img src="images/paper-cut.jpg" alt="蔚县剪纸红色镂空纹样特写" data-lightbox><span class="card-tag">传统美术</span></div>
+          <div class="card-body"><h3>剪纸</h3><p>一把刻刀、一张红纸，阴阳刻镂之间，是年节里最鲜亮的祝福。</p><span class="card-more">查看详情 <span class="arr">→</span></span></div>
+        </a>
+        <a class="card reveal d2" href="#/craft#suzhou" data-project="suzhou">
+          <div class="card-img"><img src="images/su-embroidery.jpg" alt="苏绣花鸟丝线刺绣特写" data-lightbox><span class="card-tag">传统美术</span></div>
+          <div class="card-body"><h3>苏绣</h3><p>平、光、齐、韵、和、顺、细、密，一根丝线劈作数十缕，绣出江南气韵。</p><span class="card-more">查看详情 <span class="arr">→</span></span></div>
+        </a>
+        <a class="card reveal d3" href="#/craft#shuxiu" data-project="shuxiu">
+          <div class="card-img"><img src="images/shu-embroidery.jpg" alt="蜀绣熊猫芙蓉锦鲤丝线刺绣特写" data-lightbox><span class="card-tag">传统美术</span></div>
+          <div class="card-body"><h3>蜀绣</h3><p>产自川西成都，十二大类针法交错，芙蓉鲤鱼、熊猫皆入绣绷。</p><span class="card-more">查看详情 <span class="arr">→</span></span></div>
+        </a>
+        <a class="card reveal d4" href="#/folk#shadow" data-project="shadow">
+          <div class="card-img"><img src="images/shadow-play.jpg" alt="皮影牛皮影人镂空彩绘背光特写" data-lightbox><span class="card-tag">传统戏剧</span></div>
+          <div class="card-body"><h3>皮影戏</h3><p>一口叙说千古事，双手对舞百万兵，灯光幕布间的东方剪影艺术。</p><span class="card-more">查看详情 <span class="arr">→</span></span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- 十大门类 -->
+  <section class="section" id="categories">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Ten Categories</span>
+        <div class="head-row"><span class="sec-no">03</span><h2>国家级非遗 · 十大门类</h2></div>
+        <p>依据《中华人民共和国非物质文化遗产法》与国家级名录分类，非遗分为十大门类。</p>
+        <div class="divider"></div>
+      </div>
+      <div class="cat-grid">
+        <a class="cat-chip reveal d1" href="#/folk#literature"><span class="num">门类 01</span><strong>民间文学</strong><small>苗族古歌 · 口头史诗</small></a>
+        <a class="cat-chip reveal d1" href="#/folk#music"><span class="num">门类 02</span><strong>传统音乐</strong><small>古琴艺术 · 丝竹雅韵</small></a>
+        <a class="cat-chip reveal d2" href="#/folk#dance"><span class="num">门类 03</span><strong>传统舞蹈</strong><small>龙舞 · 陕北秧歌</small></a>
+        <a class="cat-chip reveal d2" href="#/folk#opera"><span class="num">门类 04</span><strong>传统戏剧</strong><small>傩戏 · 皮影 · 木偶 · 昆曲</small></a>
+        <a class="cat-chip reveal d3" href="#/folk#quyi"><span class="num">门类 05</span><strong>曲艺</strong><small>苏州评弹 · 弦索说唱</small></a>
+        <a class="cat-chip reveal d3" href="#/folk#sports"><span class="num">门类 06</span><strong>传统体育游艺与杂技</strong><small>太极拳 · 武术杂技</small></a>
+        <a class="cat-chip reveal d4" href="#/craft#papercut"><span class="num">门类 07</span><strong>传统美术</strong><small>剪纸 · 苏绣 · 蜀绣 · 木雕</small></a>
+        <a class="cat-chip reveal d4" href="#/craft#celadon"><span class="num">门类 08</span><strong>传统技艺</strong><small>龙泉青瓷 · 漆器 · 竹编</small></a>
+        <a class="cat-chip reveal d4" href="#/craft#medicine"><span class="num">门类 09</span><strong>传统医药</strong><small>中医针灸 · 经络养生</small></a>
+        <a class="cat-chip reveal d4" href="#/folk#custom"><span class="num">门类 10</span><strong>民俗</strong><small>端午龙舟 · 节庆礼仪</small></a>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+  <!-- 资讯预览 -->
+  <section class="section" id="news-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">News</span>
+        <div class="head-row"><span class="sec-no">04</span><h2>非遗<span style="color:var(--red)">资讯动态</span></h2></div>
+        <p>展览展演、传承人研修研习、非遗市集与公告动态一览。</p>
+        <div class="divider"></div>
+      </div>
+      <div class="news-list">
+        <a class="news-item reveal d1" href="#/news">
+          <span class="news-date"><b>12</b><span>2026 · 冬</span></span>
+          <span class="news-body"><span class="news-tag">展演活动</span><span class="news-title">传统舞龙与社火巡游专场展演</span><span class="news-summary">节庆民俗中的龙舞、秧歌与社火巡游集中亮相，展现传统舞蹈的集体韵律与地域风貌。</span></span>
+        </a>
+        <a class="news-item reveal d2" href="#/news">
+          <span class="news-date"><b>11</b><span>2026 · 秋</span></span>
+          <span class="news-body"><span class="news-tag">传承研修</span><span class="news-title">传统工艺美术传承人研修研习班结业</span><span class="news-summary">剪纸、刺绣、木雕等门类的青年学员跟随代表性传承人系统学习核心技艺与口述史整理。</span></span>
+        </a>
+        <a class="news-item reveal d3" href="#/news">
+          <span class="news-date"><b>10</b><span>2026 · 秋</span></span>
+          <span class="news-body"><span class="news-tag">非遗市集</span><span class="news-title">非遗活态市集与手作体验开放日</span><span class="news-summary">传统技艺、曲艺展演与手作体验集中呈现，让观众在逛游中触摸活着的文化传统。</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- ===================== 视图：非遗工艺 ===================== -->
+<main class="view" id="view-craft">
+  <section class="page-hero" style="background-image:url('images/wood-craft.jpg')">
+    <div class="ph-bg"><img src="images/wood-craft.jpg" alt="匠人刻刀雕刻木雕工序"></div>
+    <div class="ph-veil"></div>
+    <div class="wrap">
+      <span class="eyebrow">Craftsmanship · 指尖匠心</span>
+      <h1>非遗工艺</h1>
+      <div class="crumb"><a href="#/">首页</a> / 非遗工艺</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="feature-list">
+
+        <!-- ① 剪纸 -->
+        <article class="feature reveal" id="papercut">
+          <div class="f-media">
+            <img src="images/paper-cut.jpg" alt="蔚县剪纸红色镂空纹样特写" data-lightbox>
+            <span class="f-badge">国家级 · Ⅶ-16 · 传统美术</span>
+          </div>
+          <div class="f-text">
+            <div class="f-index">壹 · 传统美术</div>
+            <h3>剪纸</h3>
+            <div class="f-sub">一把刻刀镂刻山河，一张红纸寄托年俗</div>
+            <p class="f-desc">剪纸是用剪刀或刻刀在纸上剪刻花纹的民间艺术，常用于窗花、喜花、礼花与民俗装饰。2006 年列入第一批国家级非物质文化遗产名录，项目编号 Ⅶ-16。其中河北蔚县剪纸以“刻”代“剪”、点染彩色见长，刀工细腻、色彩艳丽；2009 年，中国剪纸入选联合国教科文组织人类非物质文化遗产代表作名录。</p>
+            <div class="archive">
+              <dl>
+                <dt>项目级别</dt><dd>国家级 · 第一批（2006 年 5 月 20 日公布）</dd>
+                <dt>项目编号</dt><dd>Ⅶ-16（序号 315）</dd>
+                <dt>申报地区</dt><dd>河北省蔚县、丰宁满族自治县；山西省中阳县；辽宁省锦州市；江苏省扬州市；浙江省乐清市；广东省佛山市、汕头市、潮州市；云南省潞西市；陕西省安塞县等</dd>
+                <dt>代表传承人</dt><dd>周淑英（蔚县剪纸国家级代表性传承人，批次与证书编号以官方公布为准）</dd>
+              </dl>
+            </div>
+            <div class="f-note">
+              <img src="images/paper-cut-process.jpg" alt="剪纸工序：蜡盘刻纸" data-lightbox>
+              <div><h4>技艺工序 · 刻纸</h4><p>起稿 → 叠纸 → 固定蜡盘 → 运刀镂空 → 点染上色 → 揭纸装裱。一刀一线皆见功力，所谓“刀味”“纸味”，正是剪纸区别于绘画的独特审美。</p></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ② 苏绣 -->
+        <article class="feature reverse reveal" id="suzhou">
+          <div class="f-media">
+            <img src="images/su-embroidery.jpg" alt="苏绣花鸟丝线刺绣特写" data-lightbox>
+            <span class="f-badge">国家级 · Ⅶ-18 · 传统美术</span>
+          </div>
+          <div class="f-text">
+            <div class="f-index">贰 · 传统美术</div>
+            <h3>苏绣</h3>
+            <div class="f-sub">针尖上的江南，一根丝线劈作数十缕</div>
+            <p class="f-desc">苏绣发源于江苏苏州，与湘绣、粤绣、蜀绣并称“中国四大名绣”，以“平、光、齐、韵、和、顺、细、密”著称。2006 年列入第一批国家级非物质文化遗产名录，项目编号 Ⅶ-18（序号 317），申报地区为江苏省苏州市。针法有齐针、套针、乱针、打籽、抢针、施针等数十种，双面绣《猫》、肖像绣为其经典题材。</p>
+            <div class="archive">
+              <dl>
+                <dt>项目级别</dt><dd>国家级 · 第一批（2006 年）</dd>
+                <dt>项目编号</dt><dd>Ⅶ-18（序号 317）</dd>
+                <dt>申报地区</dt><dd>江苏省苏州市</dd>
+                <dt>代表传承人</dt><dd>姚建萍（第三批国家级代表性传承人，编号 03-1238）；张美芳（04-1768）；姚惠芬（04-1767）</dd>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <!-- ③ 蜀绣 -->
+        <article class="feature reveal" id="shuxiu">
+          <div class="f-media">
+            <img src="images/shu-embroidery.jpg" alt="蜀绣熊猫、芙蓉与锦鲤丝线刺绣特写" data-lightbox>
+            <span class="f-badge">国家级 · Ⅶ-21 · 传统美术</span>
+          </div>
+          <div class="f-text">
+            <div class="f-index">叁 · 传统美术</div>
+            <h3>蜀绣</h3>
+            <div class="f-sub">芙蓉鲤鱼入绣绷，川西针工见圆融</div>
+            <p class="f-desc">蜀绣又称川绣，起源于川西民间，以四川成都为中心，是中国四大名绣之一。2006 年列入第一批国家级非物质文化遗产名录，项目编号 Ⅶ-21（序号 320），申报地区为四川省成都市。蜀绣针法共十二大类、一百二十二种，施针严谨、用线工整、设色典雅，既长于花鸟虫鱼的细腻生动，也善表现山水磅礴气势，代表作有《芙蓉鲤鱼》《熊猫》等。</p>
+            <div class="archive">
+              <dl>
+                <dt>项目级别</dt><dd>国家级 · 第一批（2006 年）</dd>
+                <dt>项目编号</dt><dd>Ⅶ-21（序号 320）</dd>
+                <dt>申报地区</dt><dd>四川省成都市；保护单位：成都市非物质文化遗产保护中心</dd>
+                <dt>代表传承人</dt><dd>郝淑萍（01-0083）、孟德芝（05-2599）、彭世平（以中国非物质文化遗产网公布为准）</dd>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <!-- ④ 东阳木雕 -->
+        <article class="feature reverse reveal" id="woodcarving">
+          <div class="f-media">
+            <img src="images/wood-carving.jpg" alt="东阳木雕深色原木浮雕花卉卷草纹" data-lightbox>
+            <span class="f-badge">国家级 · Ⅶ-43 · 传统美术</span>
+          </div>
+          <div class="f-text">
+            <div class="f-index">肆 · 传统美术</div>
+            <h3>东阳木雕</h3>
+            <div class="f-sub">以木为纸、以刀为笔，浮雕千层</div>
+            <p class="f-desc">东阳木雕产于浙江省东阳市，与青田石雕、黄杨木雕并称“浙江三雕”。2006 年列入第一批国家级非物质文化遗产名录，项目编号 Ⅶ-43（序号 342）。其以浮雕见长，讲究“平面浮雕、多层次镂空”，题材多为花鸟、山水、人物与吉祥纹样，多用于建筑梁枋、家具与陈设。工艺包含选木、设计、打坯、修光、打磨、上漆等工序。</p>
+            <div class="archive">
+              <dl>
+                <dt>项目级别</dt><dd>国家级 · 第一批（2006 年）</dd>
+                <dt>项目编号</dt><dd>Ⅶ-43（序号 342）</dd>
+                <dt>申报地区</dt><dd>浙江省东阳市</dd>
+                <dt>核心工序</dt><dd>选木 → 设计 → 打坯 → 修光 → 打磨 → 上漆</dd>
+              </dl>
+            </div>
+            <div class="f-note">
+              <img src="images/wood-craft.jpg" alt="匠人用刻刀雕刻东阳木雕工序" data-lightbox>
+              <div><h4>技艺工序 · 打坯与修光</h4><p>打坯定大局、凿出层次；修光精雕细琢、理顺刀痕。一件大型木雕往往需数月乃至数年，刀工的深浅疏密决定作品的气韵。</p></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ⑤ 漆器 -->
+        <article class="feature reveal" id="lacquer">
+          <div class="f-media">
+            <img src="images/lacquer.jpg" alt="朱红描金螺钿漆器盘特写" data-lightbox>
+            <span class="f-badge">国家级 · Ⅷ-51/52/54 · 传统技艺</span>
+          </div>
+          <div class="f-text">
+            <div class="f-index">伍 · 传统技艺</div>
+            <h3>漆器髹饰技艺</h3>
+            <div class="f-sub">百层大漆，朱黑描金，螺钿流光</div>
+            <p class="f-desc">漆器是以天然大漆（生漆）为涂料，经反复髹涂、打磨、装饰而成的器物。2006 年第一批国家级名录收录多项漆器技艺：平遥推光漆器髹饰技艺（Ⅷ-51，山西平遥）、扬州漆器髹饰技艺（Ⅷ-52，江苏扬州）、福州脱胎漆器髹饰技艺（Ⅷ-54，福建福州）等。一件漆器需经数十道工序、历时数月方成，所谓“一杯之工，百次髹涂”。</p>
+            <div class="archive">
+              <dl>
+                <dt>项目级别</dt><dd>国家级 · 第一批（2006 年）</dd>
+                <dt>项目编号</dt><dd>Ⅷ-51 平遥推光漆器 / Ⅷ-52 扬州漆器 / Ⅷ-54 福州脱胎漆器</dd>
+                <dt>申报地区</dt><dd>山西省平遥县；江苏省扬州市；福建省福州市</dd>
+                <dt>核心工艺</dt><dd>髹漆、推光、描金、螺钿镶嵌、脱胎、雕漆</dd>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <!-- ⑥ 竹编 -->
+        <article class="feature reverse reveal" id="bamboo">
+          <div class="f-media">
+            <img src="images/bamboo-weaving.jpg" alt="竹编器物细密篾纹与口沿特写" data-lightbox>
+            <span class="f-badge">国家级 · 传统技艺</span>
+          </div>
+          <div class="f-text">
+            <div class="f-index">陆 · 传统技艺</div>
+            <h3>竹编</h3>
+            <div class="f-sub">劈竹成篾，经纬交错，编织生活之美</div>
+            <p class="f-desc">竹编是以竹为原料，经剖竹、刮青、劈篾、抽丝、染色后，以挑、压、缠、绕等手法编织器物的传统技艺。2006 年第一批国家级名录收录嵊州竹编、靖江竹编；此后青神竹编、道明竹编、东阳竹编、瓷胎竹编、瑞昌竹编、渠县刘氏竹编、安溪竹藤编、毛南族花竹帽编织技艺等相继列入国家级名录。篾丝可细如发丝，编织出山水、人物与文字图案。</p>
+            <div class="archive">
+              <dl>
+                <dt>项目级别</dt><dd>国家级（第一批及后续扩展批次）</dd>
+                <dt>代表项目</dt><dd>嵊州竹编、靖江竹编、青神竹编、道明竹编、东阳竹编、瓷胎竹编等</dd>
+                <dt>申报地区</dt><dd>浙江嵊州/东阳、江苏靖江、四川青神/崇州、江西瑞昌、四川渠县、福建安溪、广西环江等</dd>
+                <dt>核心工序</dt><dd>选竹 → 锯竹 → 剖竹 → 刮青 → 劈篾 → 抽丝 → 染色 → 编织 → 收口</dd>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <!-- ⑦ 龙泉青瓷 -->
+        <article class="feature reveal" id="celadon">
+          <div class="f-media">
+            <img src="images/celadon.jpg" alt="龙泉青瓷玉釉瓶开片纹理特写" data-lightbox>
+            <span class="f-badge">国家级 · Ⅷ-9 · 传统技艺</span>
+          </div>
+          <div class="f-text">
+            <div class="f-index">柒 · 传统技艺</div>
+            <h3>龙泉青瓷烧制技艺</h3>
+            <div class="f-sub">千峰翠色，雨过天青</div>
+            <p class="f-desc">龙泉青瓷产于浙江龙泉，是中国陶瓷史上延续时间最长、窑址分布最广的青瓷窑系。2006 年列入第一批国家级非物质文化遗产名录，项目编号 Ⅷ-9（序号 359）；2009 年“龙泉青瓷传统烧制技艺”入选联合国教科文组织人类非物质文化遗产代表作名录，是全球首个入选的陶瓷类项目。其粉青、梅子青釉色温润如玉，开片与刻花别具韵味。</p>
+            <div class="archive">
+              <dl>
+                <dt>项目级别</dt><dd>国家级 · 第一批（2006 年）；联合国教科文组织人类非遗（2009 年）</dd>
+                <dt>项目编号</dt><dd>Ⅷ-9（序号 359）</dd>
+                <dt>申报地区</dt><dd>浙江省龙泉市</dd>
+                <dt>核心技艺</dt><dd>淘泥、拉坯、修坯、刻花、素烧、配釉、施釉、龙窑烧成</dd>
+              </dl>
+            </div>
+            <div class="f-note">
+              <img src="images/inheritor-2.jpg" alt="龙泉青瓷匠人双手捧青瓷小盏（形象示意）" data-lightbox>
+              <div><h4>守艺人群像</h4><p>龙泉青瓷匠人以双手把控泥、釉、火的微妙平衡，拉坯、配釉、烧成皆靠经验与手感。本图为纪实风格示意图，正式作业可替换为经授权的真实传承人照片与官方认证信息。</p></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ⑧ 中医针灸 -->
+        <article class="feature reverse reveal" id="medicine">
+          <div class="f-media">
+            <img src="images/traditional-medicine.jpg" alt="老针灸铜人与银针特写" data-lightbox>
+            <span class="f-badge">传统医药 · 国家级</span>
+          </div>
+          <div class="f-text">
+            <div class="f-index">捌 · 传统医药</div>
+            <h3>中医针灸</h3>
+            <div class="f-sub">经络穴位，银针济世</div>
+            <p class="f-desc">针灸是针法与灸法的合称，以经络腧穴理论为基础，通过针刺、艾灸调节人体气血阴阳。中医针灸列入国家级非物质文化遗产名录，2010 年入选联合国教科文组织人类非物质文化遗产代表作名录，是中国传统医药走向世界的重要代表。</p>
+            <div class="archive">
+              <dl>
+                <dt>项目级别</dt><dd>国家级非物质文化遗产；联合国教科文组织人类非遗（2010 年）</dd>
+                <dt>门类</dt><dd>传统医药</dd>
+                <dt>核心内容</dt><dd>经络学说、腧穴定位、毫针针刺、艾灸、拔罐等</dd>
+                <dt>说明</dt><dd>本页为文化科普展示，不构成医疗建议；如有健康问题请咨询专业医师</dd>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 匠人与流布：传承人物 + 地域分布 -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Inheritors &amp; Regions</span>
+        <h2>匠人 · 流布之地</h2>
+        <p>非遗依靠一代代传承人活态延续；下列代表人物与各地流布项目，为本站收录的典型侧写（形象为示意，技艺以官方名录为准）。</p>
+        <div class="divider"></div>
+      </div>
+
+      <div class="inher-grid">
+        <a class="inher-card reveal d1" href="#/craft#suzhou">
+          <div class="inher-img"><img src="images/su-embroidery.jpg" alt="苏绣丝线针法与绣绷局部" data-lightbox></div>
+          <div class="inher-body">
+            <div class="inher-role">苏绣 · 姚建萍</div>
+            <div class="inher-region">江苏苏州</div>
+            <p>苏绣国家级代表性传承人，擅双面绣与丝理色彩，一根丝线劈作数十缕，绣出江南气韵。</p>
+          </div>
+        </a>
+        <a class="inher-card reveal d2" href="#/craft#shuxiu">
+          <div class="inher-img"><img src="images/shu-embroidery.jpg" alt="蜀绣芙蓉鲤鱼绣品局部" data-lightbox></div>
+          <div class="inher-body">
+            <div class="inher-role">蜀绣 · 孟德芝</div>
+            <div class="inher-region">四川成都</div>
+            <p>蜀绣国家级代表性传承人，十二大类针法交错，芙蓉鲤鱼、熊猫皆入绣绷。</p>
+          </div>
+        </a>
+        <a class="inher-card reveal d3" href="#/folk#literature">
+          <div class="inher-img"><img src="images/inheritor-1.jpg" alt="苗族古歌中老年传承人着苗服纪实肖像（示意）" data-lightbox></div>
+          <div class="inher-body">
+            <div class="inher-role">苗族古歌 · 歌师</div>
+            <div class="inher-region">贵州苗族聚居区</div>
+            <p>以口传心授延续民族史诗与歌谣，苗绣、苗银与古歌相伴相生。</p>
+          </div>
+        </a>
+        <a class="inher-card reveal d4" href="#/craft#celadon">
+          <div class="inher-img"><img src="images/inheritor-2.jpg" alt="龙泉青瓷匠人双手捧青瓷小盏（形象示意）" data-lightbox></div>
+          <div class="inher-body">
+            <div class="inher-role">龙泉青瓷 · 制瓷匠人</div>
+            <div class="inher-region">浙江龙泉</div>
+            <p>守粉青、梅子青釉色，开片之间见千年窑火，把釉色之美一代代传下去。</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="region-grid" style="margin-top:40px">
+        <div class="region-card reveal d1">
+          <div class="region-prov">江苏</div>
+          <div class="region-chips">
+            <a href="#/craft#suzhou">苏绣</a><a href="#/folk#opera">昆曲</a><a href="#/folk#quyi">苏州评弹</a>
+          </div>
+        </div>
+        <div class="region-card reveal d2">
+          <div class="region-prov">浙江</div>
+          <div class="region-chips">
+            <a href="#/craft#woodcarving">东阳木雕</a><a href="#/craft#bamboo">竹编</a><a href="#/craft#celadon">龙泉青瓷</a>
+          </div>
+        </div>
+        <div class="region-card reveal d3">
+          <div class="region-prov">四川</div>
+          <div class="region-chips">
+            <a href="#/craft#shuxiu">蜀绣</a><a href="#/craft#bamboo">青神竹编</a>
+          </div>
+        </div>
+        <div class="region-card reveal d1">
+          <div class="region-prov">河北</div>
+          <div class="region-chips">
+            <a href="#/craft#papercut">蔚县剪纸</a><a href="#/folk#nuo">武安傩戏</a><a href="#/folk#shadow">唐山皮影</a>
+          </div>
+        </div>
+        <div class="region-card reveal d2">
+          <div class="region-prov">陕西</div>
+          <div class="region-chips">
+            <a href="#/folk#dance">陕北秧歌</a><a href="#/folk#shadow">渭南皮影</a>
+          </div>
+        </div>
+        <div class="region-card reveal d3">
+          <div class="region-prov">福建</div>
+          <div class="region-chips">
+            <a href="#/folk#puppet">泉州提线木偶</a><a href="#/craft#lacquer">福州漆器</a>
+          </div>
+        </div>
+        <div class="region-card reveal d1">
+          <div class="region-prov">河南</div>
+          <div class="region-chips">
+            <a href="#/folk#sports">陈家沟太极拳</a>
+          </div>
+        </div>
+        <div class="region-card reveal d2">
+          <div class="region-prov">重庆</div>
+          <div class="region-chips">
+            <a href="#/folk#dragon">铜梁龙舞</a>
+          </div>
+        </div>
+        <div class="region-card reveal d3">
+          <div class="region-prov">贵州</div>
+          <div class="region-chips">
+            <a href="#/folk#literature">苗族古歌</a>
+          </div>
+        </div>
+        <div class="region-card reveal d4">
+          <div class="region-prov">全国流布</div>
+          <div class="region-chips">
+            <a href="#/folk#music">古琴艺术</a><a href="#/craft#medicine">中医针灸</a><a href="#/folk#custom">端午龙舟</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 留言表单 -->
+  <section class="section" id="message">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Leave A Message</span>
+        <h2>非遗留言 · 心得分享</h2>
+        <p>写下你对非遗工艺的感受或学习心得（本表单仅在前端校验与提示，不提交到服务器）。</p>
+        <div class="divider"></div>
+      </div>
+      <form class="form-panel reveal d1" id="messageForm" novalidate>
+        <div class="form-row" id="rowName">
+          <label for="userName">姓名<span class="req">*</span></label>
+          <input type="text" id="userName" name="userName" placeholder="请输入您的姓名（必填）" maxlength="20" autocomplete="name">
+          <span class="err-msg">请填写姓名，且不少于 2 个字符。</span>
+        </div>
+        <div class="form-row" id="rowMsg">
+          <label for="userMsg">留言内容<span class="req">*</span></label>
+          <textarea id="userMsg" name="userMsg" placeholder="分享您与非遗的故事、观感或学习心得……" maxlength="300"></textarea>
+          <span class="err-msg">请填写留言内容，且不少于 5 个字符。</span>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary magnetic">提交留言</button>
+          <button type="reset" class="btn btn-ghost">重 置</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== 视图：民俗演艺 ===================== -->
+<main class="view" id="view-folk">
+  <section class="page-hero" style="background-image:url('images/dragon-dance.jpg')">
+    <div class="ph-bg"><img src="images/dragon-dance.jpg" alt="夜色鎏金朱砂布龙翻腾舞龙"></div>
+    <div class="ph-veil"></div>
+    <div class="wrap">
+      <span class="eyebrow">Performing Arts · 声色传韵</span>
+      <h1>民俗演艺</h1>
+      <div class="crumb"><a href="#/">首页</a> / 民俗演艺</div>
+    </div>
+  </section>
+
+  <!-- 傩戏重点专题 -->
+  <section class="section" id="nuo">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Featured · 傩戏</span>
+        <h2>傩戏 · 面具下的古老仪式</h2>
+        <p>傩戏是中国最古老的戏剧形态之一，2006 年列入第一批国家级非物质文化遗产名录。</p>
+        <div class="divider"></div>
+      </div>
+      <div class="featured-nuo reveal d1">
+        <div class="fn-img"><img src="images/nuo-opera.jpg" alt="傩戏艺人戴彩绘木雕傩面具、着法冠在祠堂烛光中表演" data-lightbox></div>
+        <div class="fn-text">
+          <span class="fn-flag">重点推荐 · 国家级非遗</span>
+          <h3>傩戏（Ⅳ-89）</h3>
+          <p>傩戏源于远古祭祀与驱傩仪式，以戴木雕面具、歌舞娱神、祈福纳祥为核心，被称为“中国戏剧的活化石”。2006 年 5 月 20 日，傩戏（武安傩戏、池州傩戏、新晃傩戏、沅陵傩戏、德江傩堂戏等）列入第一批国家级非物质文化遗产名录，项目编号 Ⅳ-89（序号 233），属传统戏剧门类。</p>
+          <p>贵州德江傩堂戏保留了完整的坛班仪轨与面具体系；河北武安傩戏以“捉黄鬼”仪式最为著名，安徽池州傩戏则与宗族祭祀紧密相连。傩面具多以柳木、白杨木雕刻彩绘，造型狰狞而庄重，是傩戏精神世界的视觉核心。</p>
+          <div class="archive">
+            <dl>
+              <dt>项目级别</dt><dd>国家级 · 第一批（2006 年 5 月 20 日公布）</dd>
+              <dt>项目编号</dt><dd>Ⅳ-89（序号 233）· 传统戏剧</dd>
+              <dt>申报地区</dt><dd>河北省武安市；安徽省池州市；湖南省新晃侗族自治县、沅陵县；贵州省德江县等</dd>
+              <dt>代表剧目</dt><dd>《孟姜女》《庞氏女》《龙王女》《桃源洞神》《梁山土地》</dd>
+              <dt>关联项目</dt><dd>傩舞（Ⅲ-7，江西南丰、婺源、乐安等地）</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 演艺网格卡片 -->
+  <section class="section" id="folk-grid">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Performing Arts</span>
+        <h2>民俗演艺非遗名录</h2>
+        <p>皮影、脸谱、木偶、舞龙——灯光、油彩与锣鼓之间，是生生不息的民间舞台。</p>
+        <div class="divider"></div>
+      </div>
+      <div class="card-grid">
+        <article class="card reveal d1" id="shadow">
+          <div class="card-img"><img src="images/shadow-show.jpg" alt="皮影戏幕布后彩色影人与操纵杆" data-lightbox><span class="card-tag">传统戏剧 · Ⅳ-91</span></div>
+          <div class="card-body"><h3>皮影戏</h3><p>又称“影子戏”“灯影戏”，以兽皮或纸板雕刻成影人，借灯光在幕布上显影；艺人操纵影人、唱念做打、配以锣鼓弦乐。2011 年“中国皮影戏”入选联合国教科文组织人类非遗代表作名录。</p><span class="card-more">项目编号 Ⅳ-91（序号 235）</span></div>
+        </article>
+        <article class="card reveal d2" id="facemask">
+          <div class="card-img"><img src="images/face-mask.jpg" alt="京剧脸谱正面特写，朱红石青鎏金纹样" data-lightbox><span class="card-tag">京剧 Ⅳ-28</span></div>
+          <div class="card-body"><h3>戏曲脸谱</h3><p>脸谱是戏曲演员面部化妆的造型艺术，以红、黑、白、黄、蓝、绿等色彩与图案象征人物性格：红忠、黑直、白奸、黄猛。脸谱并非独立国家级项目，而是京剧（Ⅳ-28）等戏曲艺术的重要组成部分。</p><span class="card-more">戏曲造型艺术</span></div>
+        </article>
+        <article class="card reveal d3" id="puppet">
+          <div class="card-img"><img src="images/puppet.jpg" alt="泉州提线木偶戏木雕木偶悬丝舞台暖光" data-lightbox><span class="card-tag">传统戏剧 · Ⅳ-92</span></div>
+          <div class="card-body"><h3>木偶戏</h3><p>由艺人操纵木偶表演故事，按操纵方式分为提线木偶、杖头木偶、布袋木偶等。泉州提线木偶以 30 余条细线操纵，能完成写字、斟酒、拔剑等细腻动作，被誉为“指尖上的绝活”。</p><span class="card-more">项目编号 Ⅳ-92（序号 236）</span></div>
+        </article>
+        <article class="card reveal d4" id="dragon">
+          <div class="card-img"><img src="images/dragon-dance.jpg" alt="夜色鎏金朱砂布龙翻腾舞龙" data-lightbox><span class="card-tag">传统舞蹈 · Ⅲ-4</span></div>
+          <div class="card-body"><h3>传统舞龙</h3><p>龙舞是节庆祈福的传统舞蹈，由多人持杆操纵布龙、板凳龙等翻腾游走，配合锣鼓与龙珠引导，气势磅礴。铜梁龙舞、湛江人龙舞、浦江板凳龙、奉化布龙等流派纷呈。</p><span class="card-more">项目编号 Ⅲ-4（序号 107）</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 横向钉住画廊（外层撑出滚动距离，内层 sticky 钉住） -->
+  <div class="hgallery-outer" id="hgalleryOuter">
+  <section class="hgallery" id="hgallery" aria-label="百工百戏画廊">
+    <div class="hgallery-head">
+      <h2>百工百戏 · 非遗图集</h2>
+      <p>向下滚动 / 拖拽，横向浏览代表性项目</p>
+    </div>
+    <div class="hgallery-track" id="hgTrack">
+      <a class="hg-card" href="#/folk#nuo" data-project="nuo">
+        <div class="hg-img"><img src="images/nuo-opera.jpg" alt="傩戏艺人彩绘木雕傩面具与祠堂烛光" data-lightbox></div>
+        <div class="hg-body"><span class="hg-cat">传统戏剧 · Ⅳ-89</span><h3>傩戏</h3><p>面具与歌舞驱疫祈福，被称为中国戏剧的活化石。</p></div>
+      </a>
+      <a class="hg-card" href="#/craft#woodcarving" data-project="woodcarving">
+        <div class="hg-img"><img src="images/wood-carving.jpg" alt="东阳木雕原木浮雕花卉卷草纹特写" data-lightbox></div>
+        <div class="hg-body"><span class="hg-cat">传统美术 · Ⅶ-43</span><h3>东阳木雕</h3><p>以木为纸、以刀为笔，浮雕千层见花鸟亭台。</p></div>
+      </a>
+      <a class="hg-card" href="#/craft#lacquer" data-project="lacquer">
+        <div class="hg-img"><img src="images/lacquer.jpg" alt="朱红螺钿漆器盘鎏金石青纹样特写" data-lightbox></div>
+        <div class="hg-body"><span class="hg-cat">传统技艺 · Ⅷ-51/52/54</span><h3>漆器髹饰技艺</h3><p>百层大漆，朱黑描金，螺钿流光。</p></div>
+      </a>
+      <a class="hg-card" href="#/craft#bamboo" data-project="bamboo">
+        <div class="hg-img"><img src="images/bamboo-weaving.jpg" alt="竹编器物细密篾纹与口沿特写" data-lightbox></div>
+        <div class="hg-body"><span class="hg-cat">传统技艺</span><h3>竹编</h3><p>劈竹成篾，经纬交错，编织生活之美。</p></div>
+      </a>
+      <a class="hg-card" href="#/craft#celadon" data-project="celadon">
+        <div class="hg-img"><img src="images/celadon.jpg" alt="龙泉青瓷玉釉开片瓶特写" data-lightbox></div>
+        <div class="hg-body"><span class="hg-cat">传统技艺 · Ⅷ-9</span><h3>龙泉青瓷</h3><p>雨过天青，釉色温润，开片之间见千年窑火。</p></div>
+      </a>
+      <a class="hg-card" href="#/folk#facemask" data-project="facemask">
+        <div class="hg-img"><img src="images/face-mask.jpg" alt="京剧脸谱正面朱红石青鎏金纹样" data-lightbox></div>
+        <div class="hg-body"><span class="hg-cat">传统戏剧 · 京剧 Ⅳ-28</span><h3>戏曲脸谱</h3><p>油彩勾勒忠奸善恶，戏曲造型艺术的重要组成。</p></div>
+      </a>
+      <a class="hg-card" href="#/folk#puppet" data-project="puppet">
+        <div class="hg-img"><img src="images/puppet.jpg" alt="提线木偶悬丝舞台暖光" data-lightbox></div>
+        <div class="hg-body"><span class="hg-cat">传统戏剧 · Ⅳ-92</span><h3>木偶戏</h3><p>杖头、提线、布袋木偶，操纵与唱腔一体。</p></div>
+      </a>
+      <a class="hg-card" href="#/folk#quyi" data-project="quyi">
+        <div class="hg-img"><img src="images/quyi.jpg" alt="苏州评弹三弦琵琶老旧乐器局部" data-lightbox></div>
+        <div class="hg-body"><span class="hg-cat">曲艺</span><h3>苏州评弹</h3><p>三弦琵琶相间，吴侬软语绵长，以声传情。</p></div>
+      </a>
+      <a class="hg-card" href="#/folk#custom" data-project="custom">
+        <div class="hg-img"><img src="images/folk-custom.jpg" alt="端午龙舟木质龙首雕刻纹样特写" data-lightbox></div>
+        <div class="hg-body"><span class="hg-cat">民俗</span><h3>端午龙舟</h3><p>岁时节令里的竞渡与祈福，承载家国记忆。</p></div>
+      </a>
+      <a class="hg-card" href="#/folk#music" data-project="music">
+        <div class="hg-img"><img src="images/traditional-music.jpg" alt="老古琴琴身琴徽与琴弦特写" data-lightbox></div>
+        <div class="hg-body"><span class="hg-cat">传统音乐</span><h3>古琴艺术</h3><p>高山流水，七弦千年，清微淡远的文人雅乐。</p></div>
+      </a>
+    </div>
+    <div class="hg-progress"><i id="hgProgress"></i></div>
+    <div class="hg-hint">拖拽 / 滚轮 →</div>
+  </section>
+  </div>
+
+
+  <!-- 门类图文速览 -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Ten Categories</span>
+        <h2>声色门类 · 图文速览</h2>
+        <p>按国家级非遗十大门类，呈现与“演艺”相关的代表性项目。</p>
+        <div class="divider"></div>
+      </div>
+      <div class="feature-list">
+
+        <article class="feature reveal" id="literature">
+          <div class="f-media"><img src="images/folk-literature.jpg" alt="苗族古歌主题苗绣织物、手抄歌本与苗银饰品" data-lightbox><span class="f-badge">门类 01 · 民间文学</span></div>
+          <div class="f-text">
+            <div class="f-index">民间文学</div>
+            <h3>苗族古歌</h3>
+            <div class="f-sub">口传心授的民族史诗</div>
+            <p class="f-desc">苗族古歌是苗族先民以口头传唱方式传承的创世史诗与历史叙事，内容涵盖天地形成、人类起源、民族迁徙与农耕生活，多由歌师在节庆、婚嫁与祭祀场合演唱。它与苗绣、苗银等物质文化相互映照，构成完整的苗族文化记忆。</p>
+            <div class="f-note">
+              <img src="images/inheritor-1.jpg" alt="苗族古歌中老年传承人着苗服纪实肖像（示意）" data-lightbox>
+              <div><h4>传承人口述 · 歌师传歌</h4><p>苗族古歌依靠歌师口传心授、师徒相承，每逢节庆与仪式由歌师领唱、众人应和。本图为纪实风格示意图，真实传承人姓名、批次与证书编号以官方公布为准。</p></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature reverse reveal" id="music">
+          <div class="f-media"><img src="images/traditional-music.jpg" alt="老古琴琴身、琴徽与琴弦特写" data-lightbox><span class="f-badge">门类 02 · 传统音乐</span></div>
+          <div class="f-text">
+            <div class="f-index">传统音乐</div>
+            <h3>古琴艺术</h3>
+            <div class="f-sub">高山流水，七弦千年</div>
+            <p class="f-desc">古琴（七弦琴）是中国最古老的弹拨乐器之一，2003 年古琴艺术入选联合国教科文组织人类口头和非物质遗产代表作，2006 年列入第一批国家级非物质文化遗产名录。其音色沉静悠远，讲究“清微淡远”，左手按弦、右手弹拨，有散音、按音、泛音三种音色，是文人音乐的代表。</p>
+          </div>
+        </article>
+
+        <article class="feature reveal" id="dance">
+          <div class="f-media"><img src="images/traditional-dance.jpg" alt="陕北秧歌红色彩绸与服饰局部动态朦胧" data-lightbox><span class="f-badge">门类 03 · 传统舞蹈</span></div>
+          <div class="f-text">
+            <div class="f-index">传统舞蹈</div>
+            <h3>陕北秧歌</h3>
+            <div class="f-sub">锣鼓点里的黄土豪情</div>
+            <p class="f-desc">陕北秧歌是流传于陕西北部（延安、榆林一带）的民间广场舞蹈，以扭、摆、走、唱为特征，队形变化丰富，常以彩绸、扇子、手绢为道具，春节闹社火时最为热烈。秧歌类项目（含陕北秧歌、胶州秧歌、海阳秧歌等）为国家级非物质文化遗产，具体编号以官方名录为准。</p>
+          </div>
+        </article>
+
+        <article class="feature reverse reveal" id="opera">
+          <div class="f-media"><img src="images/traditional-opera.jpg" alt="昆曲脸谱局部油彩与珠翠头饰" data-lightbox><span class="f-badge">门类 04 · 传统戏剧</span></div>
+          <div class="f-text">
+            <div class="f-index">传统戏剧</div>
+            <h3>昆曲</h3>
+            <div class="f-sub">百戏之祖，水磨腔调</div>
+            <p class="f-desc">昆曲发源于江苏昆山，是中国现存最古老的戏曲声腔之一，2001 年入选联合国教科文组织人类口头和非物质遗产代表作，2006 年列入第一批国家级非物质文化遗产名录（Ⅳ-1）。其唱腔细腻婉转，称“水磨腔”，表演载歌载舞，代表作有《牡丹亭》《长生殿》《桃花扇》等。</p>
+          </div>
+        </article>
+
+        <article class="feature reveal" id="quyi">
+          <div class="f-media"><img src="images/quyi.jpg" alt="苏州评弹三弦与琵琶老旧乐器局部" data-lightbox><span class="f-badge">门类 05 · 曲艺</span></div>
+          <div class="f-text">
+            <div class="f-index">曲艺</div>
+            <h3>苏州评弹</h3>
+            <div class="f-sub">吴侬软语，弦索叮咚</div>
+            <p class="f-desc">苏州评弹是苏州评话与苏州弹词的合称，以苏州方言说唱，演员自弹三弦、琵琶，说、噱、弹、唱兼备，唱腔流派众多（如蒋调、丽调、琴调），是江南曲艺的代表，列入国家级非物质文化遗产名录。</p>
+          </div>
+        </article>
+
+        <article class="feature reverse reveal" id="sports">
+          <div class="f-media"><img src="images/sports-acrobat.jpg" alt="太极拳练习者剪影，水墨氛围" data-lightbox><span class="f-badge">门类 06 · 传统体育游艺与杂技</span></div>
+          <div class="f-text">
+            <div class="f-index">传统体育、游艺与杂技</div>
+            <h3>太极拳</h3>
+            <div class="f-sub">以柔克刚，阴阳相生</div>
+            <p class="f-desc">太极拳是以阴阳五行、中医经络与武术攻防为理论基础的传统拳术，讲究松、静、柔、缓，兼具健身、养生与文化价值。2020 年“太极拳”入选联合国教科文组织人类非物质文化遗产代表作名录，陈氏、杨氏、武氏、吴氏、孙氏等流派各具风格。</p>
+          </div>
+        </article>
+
+        <article class="feature reveal" id="custom">
+          <div class="f-media"><img src="images/folk-custom.jpg" alt="端午龙舟木质龙首雕刻纹样特写" data-lightbox><span class="f-badge">门类 10 · 民俗</span></div>
+          <div class="f-text">
+            <div class="f-index">民俗</div>
+            <h3>端午节 · 龙舟竞渡</h3>
+            <div class="f-sub">鼓声雷动，百舸争流</div>
+            <p class="f-desc">端午节是中国重要传统节日，2009 年“中国端午节”入选联合国教科文组织人类非物质文化遗产代表作名录，龙舟竞渡、吃粽子、挂艾草、佩香囊等习俗流传千年。龙舟龙头雕刻、鼓手节奏与桡手配合，凝聚着集体协作与祈福纳祥的民俗精神。</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+<!-- 影音拾遗 -->
+  <section class="section" id="media">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Audio &amp; Video</span>
+        <div class="head-row"><h2>影音拾遗</h2></div>
+        <p>一段五声音阶环境乐，一组百工百戏影像；非遗在听觉与画面中延续。</p>
+        <div class="divider"></div>
+      </div>
+      <div class="media-grid">
+        <div class="media-card audio-card reveal d1" id="audioCard">
+          <div class="audio-visual">
+            <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <button class="audio-toggle magnetic" id="audioToggle" type="button" aria-label="播放或暂停背景音乐">
+              <span class="play-ico">▶</span><span class="pause-ico">❚❚</span>
+            </button>
+          </div>
+          <div class="audio-info">
+            <h3>国风雅集 · 五声音阶环境乐</h3>
+            <p>古琴与弹拨般的五声旋律，配以低沉绵延的和声；默认不自动播放，点击按钮聆听。</p>
+            <audio id="bgAudio" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ErFqbcFbAochLBxkkg8cqXVOn3f" preload="none"></audio>
+          </div>
+        </div>
+        <div class="media-card video-card reveal d2">
+          <video controls preload="metadata" poster="images/banner-new.jpg" playsinline>
+            <source src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PfnvbV5AsoGJBpxvJXocKxh7n6d" type="video/mp4">
+          </video>
+          <p class="video-cap">百工百戏 · 影像短片（约 20 秒）</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+
+<!-- ===================== 视图：名录清单 ===================== -->
+<main class="view" id="view-catalog">
+  <section class="page-hero" style="background-image:url('images/banner-bg.jpg')">
+    <div class="ph-bg"><img src="images/banner-bg.jpg" alt="敦煌壁画风傩面具山水祥云"></div>
+    <div class="ph-veil"></div>
+    <div class="wrap">
+      <span class="eyebrow">Catalog · 名录清单</span>
+      <h1>国家级非遗名录</h1>
+      <div class="crumb"><a href="#/">首页</a> / 名录清单</div>
+    </div>
+  </section>
+  <!-- 检索 -->
+  <section class="section" id="search-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Search</span>
+        <div class="head-row"><h2>非遗项目<span style="color:var(--red)">检索</span></h2></div>
+        <p>按名称、地区、门类或关键词检索本站收录项目，点击结果直达对应板块。</p>
+        <div class="divider"></div>
+      </div>
+      <div class="search-box reveal d1">
+        <input type="text" id="searchInput" placeholder="输入项目名称 / 地区 / 门类 / 关键词，如：傩戏、蜀绣、龙泉青瓷" autocomplete="off">
+        <button type="button" id="searchBtn">检 索</button>
+      </div>
+      <div class="search-hot reveal d1">
+        热门检索：
+        <span class="hot-tag" data-q="傩戏">傩戏</span>
+        <span class="hot-tag" data-q="蜀绣">蜀绣</span>
+        <span class="hot-tag" data-q="皮影">皮影</span>
+        <span class="hot-tag" data-q="龙泉青瓷">龙泉青瓷</span>
+        <span class="hot-tag" data-q="传统戏剧">传统戏剧</span>
+        <span class="hot-tag" data-q="端午">端午</span>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </section>
+
+
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Catalog</span>
+        <h2>代表性项目清单</h2>
+        <p>依据国家级非物质文化遗产代表性项目名录分类，本站收录代表性项目；点击「进入专题」直达对应图文板块。</p>
+        <div class="divider"></div>
+      </div>
+      <div class="filter-bar reveal d1" id="catalogFilter">
+        <button type="button" class="filter-chip active" data-cat="全部">全部</button>
+        <button type="button" class="filter-chip" data-cat="民间文学">民间文学</button>
+        <button type="button" class="filter-chip" data-cat="传统音乐">传统音乐</button>
+        <button type="button" class="filter-chip" data-cat="传统舞蹈">传统舞蹈</button>
+        <button type="button" class="filter-chip" data-cat="传统戏剧">传统戏剧</button>
+        <button type="button" class="filter-chip" data-cat="曲艺">曲艺</button>
+        <button type="button" class="filter-chip" data-cat="传统体育游艺与杂技">传统体育游艺与杂技</button>
+        <button type="button" class="filter-chip" data-cat="传统美术">传统美术</button>
+        <button type="button" class="filter-chip" data-cat="传统技艺">传统技艺</button>
+        <button type="button" class="filter-chip" data-cat="传统医药">传统医药</button>
+        <button type="button" class="filter-chip" data-cat="民俗">民俗</button>
+      </div>
+      <div class="catalog-count" id="catalogCount"></div>
+      <div class="reveal d1" style="overflow-x:auto">
+        <table class="catalog-table">
+          <thead><tr><th>项目名称</th><th>门类</th><th>主要流传地区</th><th>编号</th><th>专题</th></tr></thead>
+          <tbody>
+            <tr data-cat="传统美术"><td class="gt-name">剪纸</td><td><span class="gt-cat">传统美术</span></td><td>河北蔚县等多地</td><td>Ⅶ-16</td><td><a class="gt-link" href="#/craft#papercut">进入专题 →</a></td></tr>
+            <tr data-cat="传统美术"><td class="gt-name">苏绣</td><td><span class="gt-cat">传统美术</span></td><td>江苏苏州</td><td>Ⅶ-18</td><td><a class="gt-link" href="#/craft#suzhou">进入专题 →</a></td></tr>
+            <tr data-cat="传统美术"><td class="gt-name">蜀绣</td><td><span class="gt-cat">传统美术</span></td><td>四川成都</td><td>Ⅶ-21</td><td><a class="gt-link" href="#/craft#shuxiu">进入专题 →</a></td></tr>
+            <tr data-cat="传统美术"><td class="gt-name">东阳木雕</td><td><span class="gt-cat">传统美术</span></td><td>浙江东阳</td><td>Ⅶ-43</td><td><a class="gt-link" href="#/craft#woodcarving">进入专题 →</a></td></tr>
+            <tr data-cat="传统技艺"><td class="gt-name">漆器髹饰技艺</td><td><span class="gt-cat">传统技艺</span></td><td>山西平遥 / 江苏扬州 / 福建福州</td><td>Ⅷ-51/52/54</td><td><a class="gt-link" href="#/craft#lacquer">进入专题 →</a></td></tr>
+            <tr data-cat="传统技艺"><td class="gt-name">竹编</td><td><span class="gt-cat">传统技艺</span></td><td>浙江嵊州 / 四川青神等</td><td>—</td><td><a class="gt-link" href="#/craft#bamboo">进入专题 →</a></td></tr>
+            <tr data-cat="传统技艺"><td class="gt-name">龙泉青瓷烧制技艺</td><td><span class="gt-cat">传统技艺</span></td><td>浙江龙泉</td><td>Ⅷ-9</td><td><a class="gt-link" href="#/craft#celadon">进入专题 →</a></td></tr>
+            <tr data-cat="传统医药"><td class="gt-name">中医针灸</td><td><span class="gt-cat">传统医药</span></td><td>全国</td><td>—</td><td><a class="gt-link" href="#/craft#medicine">进入专题 →</a></td></tr>
+            <tr data-cat="民间文学"><td class="gt-name">苗族古歌</td><td><span class="gt-cat">民间文学</span></td><td>贵州苗族聚居区</td><td>—</td><td><a class="gt-link" href="#/folk#literature">进入专题 →</a></td></tr>
+            <tr data-cat="传统音乐"><td class="gt-name">古琴艺术</td><td><span class="gt-cat">传统音乐</span></td><td>全国</td><td>—</td><td><a class="gt-link" href="#/folk#music">进入专题 →</a></td></tr>
+            <tr data-cat="传统舞蹈"><td class="gt-name">陕北秧歌</td><td><span class="gt-cat">传统舞蹈</span></td><td>陕西北部（延安、榆林）</td><td>—</td><td><a class="gt-link" href="#/folk#dance">进入专题 →</a></td></tr>
+            <tr data-cat="传统舞蹈"><td class="gt-name">传统舞龙</td><td><span class="gt-cat">传统舞蹈</span></td><td>重庆铜梁 / 广东湛江等</td><td>Ⅲ-4</td><td><a class="gt-link" href="#/folk#dragon">进入专题 →</a></td></tr>
+            <tr data-cat="传统戏剧"><td class="gt-name">傩戏</td><td><span class="gt-cat">传统戏剧</span></td><td>河北武安 / 安徽池州 / 贵州德江等</td><td>Ⅳ-89</td><td><a class="gt-link" href="#/folk#nuo">进入专题 →</a></td></tr>
+            <tr data-cat="传统戏剧"><td class="gt-name">皮影戏</td><td><span class="gt-cat">传统戏剧</span></td><td>河北唐山 / 陕西渭南等多地</td><td>Ⅳ-91</td><td><a class="gt-link" href="#/folk#shadow">进入专题 →</a></td></tr>
+            <tr data-cat="传统戏剧"><td class="gt-name">戏曲脸谱</td><td><span class="gt-cat">传统戏剧</span></td><td>京剧等戏曲造型艺术</td><td>Ⅳ-28</td><td><a class="gt-link" href="#/folk#facemask">进入专题 →</a></td></tr>
+            <tr data-cat="传统戏剧"><td class="gt-name">木偶戏</td><td><span class="gt-cat">传统戏剧</span></td><td>福建泉州 / 漳州等</td><td>Ⅳ-92</td><td><a class="gt-link" href="#/folk#puppet">进入专题 →</a></td></tr>
+            <tr data-cat="传统戏剧"><td class="gt-name">昆曲</td><td><span class="gt-cat">传统戏剧</span></td><td>江苏昆山</td><td>Ⅳ-1</td><td><a class="gt-link" href="#/folk#opera">进入专题 →</a></td></tr>
+            <tr data-cat="曲艺"><td class="gt-name">苏州评弹</td><td><span class="gt-cat">曲艺</span></td><td>江苏苏州</td><td>—</td><td><a class="gt-link" href="#/folk#quyi">进入专题 →</a></td></tr>
+            <tr data-cat="传统体育游艺与杂技"><td class="gt-name">太极拳</td><td><span class="gt-cat">传统体育游艺与杂技</span></td><td>河南陈家沟等</td><td>—</td><td><a class="gt-link" href="#/folk#sports">进入专题 →</a></td></tr>
+            <tr data-cat="民俗"><td class="gt-name">端午龙舟</td><td><span class="gt-cat">民俗</span></td><td>全国</td><td>—</td><td><a class="gt-link" href="#/folk#custom">进入专题 →</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== 视图：非遗百科 ===================== -->
+<main class="view" id="view-encyclopedia">
+  <section class="page-hero" style="background-image:url('images/traditional-art.jpg')">
+    <div class="ph-bg"><img src="images/traditional-art.jpg" alt="红色剪纸镂空纹样"></div>
+    <div class="ph-veil"></div>
+    <div class="wrap">
+      <span class="eyebrow">Encyclopedia · 非遗百科</span>
+      <h1>十大门类词条</h1>
+      <div class="crumb"><a href="#/">首页</a> / 非遗百科</div>
+    </div>
+  </section>
+  <div class="marquee" aria-label="国家级非遗十大门类">
+    <div class="marquee-track">
+      <div class="mq-group">
+        <span>民间文学</span><i></i><span>传统音乐</span><i></i><span>传统舞蹈</span><i></i><span>传统戏剧</span><i></i><span>曲艺</span><i></i><span>传统体育、游艺与杂技</span><i></i><span>传统美术</span><i></i><span>传统技艺</span><i></i><span>传统医药</span><i></i><span>民俗</span><i></i>
+      </div>
+    </div>
+  </div>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Encyclopedia</span>
+        <h2>按门类读懂非遗</h2>
+        <p>国家级非物质文化遗产分为十大门类，下列词条简述各门类的内涵与本站代表项目。</p>
+        <div class="divider"></div>
+      </div>
+      <div class="enc-grid">
+        <article class="enc-card reveal d1">
+          <div class="enc-img"><img src="images/folk-literature.jpg" alt="苗族古歌主题苗绣织物、手抄歌本与苗银饰品" data-lightbox></div><div class="enc-no">门类 01</div><h3>民间文学</h3>
+          <p>包括民族史诗、神话传说、叙事长诗、歌谣、谚语与民间文学口头传统，依靠口传心授延续，常与语言、民俗相伴生。</p>
+          <div class="enc-chips"><a href="#/folk#literature">苗族古歌</a></div>
+        </article>
+        <article class="enc-card reveal d2">
+          <div class="enc-img"><img src="images/traditional-music.jpg" alt="老古琴琴身、琴徽与琴弦特写" data-lightbox></div><div class="enc-no">门类 02</div><h3>传统音乐</h3>
+          <p>包括民歌、器乐、舞蹈音乐、宗教音乐与仪式音乐等，使用民族乐器与传统唱腔，承载族群的情感与记忆。</p>
+          <div class="enc-chips"><a href="#/folk#music">古琴艺术</a></div>
+        </article>
+        <article class="enc-card reveal d3">
+          <div class="enc-img"><img src="images/traditional-dance.jpg" alt="陕北秧歌红色彩绸与服饰局部" data-lightbox></div><div class="enc-no">门类 03</div><h3>传统舞蹈</h3>
+          <p>包括民俗舞蹈、仪式舞蹈与广场舞蹈，以肢体语言配合道具、锣鼓，在节庆祭祀中传承集体韵律。</p>
+          <div class="enc-chips"><a href="#/folk#dance">陕北秧歌</a><a href="#/folk#dragon">龙舞</a></div>
+        </article>
+        <article class="enc-card reveal d4">
+          <div class="enc-img"><img src="images/nuo-opera.jpg" alt="傩戏艺人彩绘木雕傩面具与祠堂烛光" data-lightbox></div><div class="enc-no">门类 04</div><h3>传统戏剧</h3>
+          <p>包括戏曲、傀儡戏、影戏与傩戏等，融合唱、念、做、打与面具、服饰、音乐，是综合性的舞台艺术。</p>
+          <div class="enc-chips"><a href="#/folk#nuo">傩戏</a><a href="#/folk#shadow">皮影戏</a><a href="#/folk#puppet">木偶戏</a><a href="#/folk#opera">昆曲</a></div>
+        </article>
+        <article class="enc-card reveal d1">
+          <div class="enc-img"><img src="images/quyi.jpg" alt="苏州评弹三弦与琵琶老旧乐器局部" data-lightbox></div><div class="enc-no">门类 05</div><h3>曲艺</h3>
+          <p>以说唱为核心的表演艺术，包含评话、弹词、鼓曲、琴书、道情等，方言与唱腔各具地方色彩。</p>
+          <div class="enc-chips"><a href="#/folk#quyi">苏州评弹</a></div>
+        </article>
+        <article class="enc-card reveal d2">
+          <div class="enc-img"><img src="images/sports-acrobat.jpg" alt="太极拳练习者剪影，水墨氛围" data-lightbox></div><div class="enc-no">门类 06</div><h3>传统体育、游艺与杂技</h3>
+          <p>包括武术、拳术、棋牌游艺、民间竞技与杂技绝活，兼具健身、娱乐与表演价值。</p>
+          <div class="enc-chips"><a href="#/folk#sports">太极拳</a></div>
+        </article>
+        <article class="enc-card reveal d3">
+          <div class="enc-img"><img src="images/paper-cut.jpg" alt="蔚县剪纸红色镂空纹样特写" data-lightbox></div><div class="enc-no">门类 07</div><h3>传统美术</h3>
+          <p>包括剪纸、刺绣、木雕、石雕、年画、泥塑、唐卡等造型艺术，以手工技艺与地域审美为特色。</p>
+          <div class="enc-chips"><a href="#/craft#papercut">剪纸</a><a href="#/craft#suzhou">苏绣</a><a href="#/craft#shuxiu">蜀绣</a><a href="#/craft#woodcarving">东阳木雕</a></div>
+        </article>
+        <article class="enc-card reveal d4">
+          <div class="enc-img"><img src="images/celadon.jpg" alt="龙泉青瓷玉釉开片瓶特写" data-lightbox></div><div class="enc-no">门类 08</div><h3>传统技艺</h3>
+          <p>包括陶瓷、漆艺、编织、染织、金属工艺、酿造等手工制作技艺，讲究材料、工序与经验传承。</p>
+          <div class="enc-chips"><a href="#/craft#lacquer">漆器</a><a href="#/craft#bamboo">竹编</a><a href="#/craft#celadon">龙泉青瓷</a></div>
+        </article>
+        <article class="enc-card reveal d1">
+          <div class="enc-img"><img src="images/traditional-medicine.jpg" alt="老针灸铜人与银针特写" data-lightbox></div><div class="enc-no">门类 09</div><h3>传统医药</h3>
+          <p>包括中医诊疗、针灸、推拿、本草炮制、民族医药与养生知识体系，在实践中世代传承。</p>
+          <div class="enc-chips"><a href="#/craft#medicine">中医针灸</a></div>
+        </article>
+        <article class="enc-card reveal d2">
+          <div class="enc-img"><img src="images/folk-custom.jpg" alt="端午龙舟木质龙首雕刻纹样特写" data-lightbox></div><div class="enc-no">门类 10</div><h3>民俗</h3>
+          <p>包括岁时节令、人生礼仪、节庆集会、民俗信仰与饮食习俗等，维系社群认同与文化延续。</p>
+          <div class="enc-chips"><a href="#/folk#custom">端午龙舟</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+<!-- 历史沿革脉络 -->
+  <section class="section" id="lineage">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Lineage</span>
+        <div class="head-row"><h2>从远古到今天的传承脉络</h2></div>
+        <p>非遗不是封存的文物，而是在口传心授与师徒相承中一路走到今天的活态传统。</p>
+        <div class="divider"></div>
+      </div>
+      <div class="history-timeline">
+        <div class="history-item reveal d1">
+          <div class="history-card">
+            <div class="history-date">远古以降 · 世代口传</div>
+            <h3>技艺与口文学在生产生活中延续</h3>
+            <p>传统技艺、口头文学、音乐舞蹈、礼仪节庆等，依托族群的生产生活代代相传，依靠师徒相承、口传心授保留下来，成为民族文化记忆的载体。</p>
+          </div>
+        </div>
+        <div class="history-item reveal d2">
+          <div class="history-card">
+            <div class="history-date">2006 年 · 首批国家级名录</div>
+            <h3>非遗保护进入体系化阶段</h3>
+            <p>国务院公布第一批国家级非物质文化遗产代表性项目名录，传统美术、音乐、戏剧、技艺、民俗等门类得到系统性记录与保护，代表性传承人与保护单位随之明确。</p>
+          </div>
+        </div>
+        <div class="history-item reveal d3">
+          <div class="history-card">
+            <div class="history-date">2011 年 · 走向世界名录</div>
+            <h3>中国皮影戏入选联合国教科文组织名录</h3>
+            <p>2011 年“中国皮影戏”入选联合国教科文组织人类非物质文化遗产代表作名录；此后昆曲、古琴、中医针灸、太极拳、端午节等多个项目相继列入国际名录，获得更广泛的世界关注。</p>
+          </div>
+        </div>
+        <div class="history-item reveal d4">
+          <div class="history-card">
+            <div class="history-date">当代 · 四级名录活态传承</div>
+            <h3>古老技艺在当代继续生长</h3>
+            <p>国家、省、市、县四级代表性项目名录体系逐步建立，传承人研修研习、活态市集、校园展演与工艺交流，推动古老技艺融入当代生活，实现见人见物见活态的传承。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- 百科问答 -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Knowledge</span>
+        <div class="head-row"><h2>非遗知识窗</h2></div>
+        <p>用问答的方式，读懂非遗保护的基本常识。</p>
+        <div class="divider"></div>
+      </div>
+      <div class="faq-list reveal d1">
+        <div class="faq-item">
+          <button class="faq-q"><span><span class="q-mark">Q</span>什么是“活态传承”？</span><span class="arrow">＋</span></button>
+          <div class="faq-a"><div class="faq-a-inner">“活态传承”是指非遗不是被封存的文物，而是依靠传承人在生产、生活与实践中持续传授、演绎和创新的文化形态。它强调“人”的核心作用——技艺通过口传心授、师徒相承延续，并在当代社会中不断生长。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span><span class="q-mark">Q</span>国家级非遗的申报流程是什么？</span><span class="arrow">＋</span></button>
+          <div class="faq-a"><div class="faq-a-inner">一般由公民、企事业单位或社会组织向所在地县级文化主管部门提出建议，经逐级申报、专家评审、公示后，由国务院公布列入国家级非物质文化遗产代表性项目名录。项目须明确保护单位、代表性传承人与保护措施。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span><span class="q-mark">Q</span>非遗分为哪十大门类？</span><span class="arrow">＋</span></button>
+          <div class="faq-a"><div class="faq-a-inner">民间文学；传统音乐；传统舞蹈；传统戏剧；曲艺；传统体育、游艺与杂技；传统美术；传统技艺；传统医药；民俗。本站“十大门类”板块即按此国家标准分类组织。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span><span class="q-mark">Q</span>“代表性传承人”意味着什么？</span><span class="arrow">＋</span></button>
+          <div class="faq-a"><div class="faq-a-inner">代表性传承人是指在该项目领域具有代表性、掌握并传承该项目核心技艺，经认定公布的传承人，分为国家级、省级、市级、县级。他们承担传习授徒、资料保存、展演交流等责任，是非遗“活态”延续的关键。</div></div>
+        </div>
+      </div>
+
+      <div class="qa-subhead reveal">
+        <span class="kicker">Quick Quiz</span>
+        <h3>快问快答</h3>
+        <p>点击卡片翻面，查看对应答案。</p>
+      </div>
+      <div class="qa-grid">
+        <div class="qa-flip reveal d1" role="button" tabindex="0">
+          <div class="qa-inner">
+            <div class="qa-face qa-front">
+              <span class="qa-mark">Q · 01</span>
+              <span class="qa-q">国家级非遗分为多少个门类？</span>
+              <span class="qa-hint">点击翻面 →</span>
+            </div>
+            <div class="qa-face qa-back">
+              <span class="qa-mark">A · 01</span>
+              <span class="qa-a">十大门类：民间文学、传统音乐、传统舞蹈、传统戏剧、曲艺、传统体育游艺与杂技、传统美术、传统技艺、传统医药、民俗。</span>
+            </div>
+          </div>
+        </div>
+        <div class="qa-flip reveal d2" role="button" tabindex="0">
+          <div class="qa-inner">
+            <div class="qa-face qa-front">
+              <span class="qa-mark">Q · 02</span>
+              <span class="qa-q">首批国家级非遗名录是哪一年公布的？</span>
+              <span class="qa-hint">点击翻面 →</span>
+            </div>
+            <div class="qa-face qa-back">
+              <span class="qa-mark">A · 02</span>
+              <span class="qa-a">2006 年，国务院公布第一批国家级非物质文化遗产代表性项目名录，非遗保护进入体系化阶段。</span>
+            </div>
+          </div>
+        </div>
+        <div class="qa-flip reveal d3" role="button" tabindex="0">
+          <div class="qa-inner">
+            <div class="qa-face qa-front">
+              <span class="qa-mark">Q · 03</span>
+              <span class="qa-q">中国皮影戏哪一年入选联合国教科文组织名录？</span>
+              <span class="qa-hint">点击翻面 →</span>
+            </div>
+            <div class="qa-face qa-back">
+              <span class="qa-mark">A · 03</span>
+              <span class="qa-a">2011 年，中国皮影戏入选联合国教科文组织人类非物质文化遗产代表作名录。</span>
+            </div>
+          </div>
+        </div>
+        <div class="qa-flip reveal d1" role="button" tabindex="0">
+          <div class="qa-inner">
+            <div class="qa-face qa-front">
+              <span class="qa-mark">Q · 04</span>
+              <span class="qa-q">苏绣发源于哪里？</span>
+              <span class="qa-hint">点击翻面 →</span>
+            </div>
+            <div class="qa-face qa-back">
+              <span class="qa-mark">A · 04</span>
+              <span class="qa-a">江苏苏州，是四大名绣之一，以平、光、齐、韵、细、密与细腻丝理见长。</span>
+            </div>
+          </div>
+        </div>
+        <div class="qa-flip reveal d2" role="button" tabindex="0">
+          <div class="qa-inner">
+            <div class="qa-face qa-front">
+              <span class="qa-mark">Q · 05</span>
+              <span class="qa-q">龙泉青瓷的产地是哪里？</span>
+              <span class="qa-hint">点击翻面 →</span>
+            </div>
+            <div class="qa-face qa-back">
+              <span class="qa-mark">A · 05</span>
+              <span class="qa-a">浙江龙泉，以粉青、梅子青釉色与青瓷开片工艺闻名，窑火延续千年。</span>
+            </div>
+          </div>
+        </div>
+        <div class="qa-flip reveal d3" role="button" tabindex="0">
+          <div class="qa-inner">
+            <div class="qa-face qa-front">
+              <span class="qa-mark">Q · 06</span>
+              <span class="qa-q">傩戏被称作什么？</span>
+              <span class="qa-hint">点击翻面 →</span>
+            </div>
+            <div class="qa-face qa-back">
+              <span class="qa-mark">A · 06</span>
+              <span class="qa-a">中国戏剧的活化石，以彩绘面具与歌舞驱疫祈福，流传于多地乡村与宗族仪式。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+
+<!-- ===================== 视图：资讯动态 ===================== -->
+<main class="view" id="view-news">
+  <section class="page-hero" style="background-image:url('images/traditional-dance.jpg')">
+    <div class="ph-bg"><img src="images/traditional-dance.jpg" alt="传统舞蹈红绸扇子"></div>
+    <div class="ph-veil"></div>
+    <div class="wrap">
+      <span class="eyebrow">News · 资讯动态</span>
+      <h1>非遗资讯时间线</h1>
+      <div class="crumb"><a href="#/">首页</a> / 资讯动态</div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">News</span>
+        <h2>展演 · 研修 · 市集</h2>
+        <p>展览展演、传承人研修研习、剧场影像与工艺交流动态一览（演示内容，具体活动以官方发布为准）。</p>
+        <div class="divider"></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal d1">
+          <div class="tl-card">
+            <div class="tl-head"><span class="tl-date">2026 · 12</span><span class="tl-tag">展演活动</span></div>
+            <h3>传统舞龙与社火巡游专场展演</h3>
+            <p>节庆民俗中的龙舞、秧歌与社火巡游集中亮相，展现传统舞蹈的集体韵律与地域风貌。</p>
+          </div>
+        </div>
+        <div class="tl-item reveal d2">
+          <div class="tl-card">
+            <div class="tl-head"><span class="tl-date">2026 · 11</span><span class="tl-tag">传承研修</span></div>
+            <h3>传统工艺美术传承人研修研习班结业</h3>
+            <p>剪纸、刺绣、木雕等门类的青年学员跟随代表性传承人系统学习核心技艺与口述史整理。</p>
+          </div>
+        </div>
+        <div class="tl-item reveal d3">
+          <div class="tl-card">
+            <div class="tl-head"><span class="tl-date">2026 · 10</span><span class="tl-tag">非遗市集</span></div>
+            <h3>非遗活态市集与手作体验开放日</h3>
+            <p>传统技艺、曲艺展演与手作体验集中呈现，让观众在逛游中触摸活着的文化传统。</p>
+          </div>
+        </div>
+        <div class="tl-item reveal d1">
+          <div class="tl-card">
+            <div class="tl-head"><span class="tl-date">2026 · 09</span><span class="tl-tag">校园展演</span></div>
+            <h3>地方戏曲与皮影展演季走进校园</h3>
+            <p>昆曲、皮影戏等代表性项目走进中小学与高校，通过展演与工坊传承传统戏剧审美。</p>
+          </div>
+        </div>
+        <div class="tl-item reveal d2">
+          <div class="tl-card">
+            <div class="tl-head"><span class="tl-date">2026 · 08</span><span class="tl-tag">工艺展览</span></div>
+            <h3>青瓷与漆器工艺展览：千峰翠色 · 百层大漆</h3>
+            <p>龙泉青瓷、推光漆器等传统技艺精品集中展出，配以匠人现场演示与工艺讲解。</p>
+          </div>
+        </div>
+        <div class="tl-item reveal d3">
+          <div class="tl-card">
+            <div class="tl-head"><span class="tl-date">2026 · 07</span><span class="tl-tag">曲艺交流</span></div>
+            <h3>曲艺交流展演：三弦琵琶与吴侬软语</h3>
+            <p>苏州评弹等曲艺流派同台交流，弦索叮咚间呈现江南说唱艺术的传承脉络。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== 统一页脚 ===================== -->
+<footer class="footer">
+ <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">薪火 · 非遗馆</div>
+        <p>弘扬中国传统文化，展示中华非物质文化遗产。本网站为课程网页作业，仅用于学习交流，图片与音视频素材均为本地生成或占位演示资源。</p>
+        <!-- 页脚文字下方视频，不会撑变形 -->
+        <div class="footer-video">
+          <video controls preload="metadata" playsinline>
+            <source src="shtur.mp4" type="video/mp4">
+            浏览器不支持视频播放
+          </video>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>作者信息</h4>
+        <ul>
+          <li>院校：成都文理学院</li>
+          <li>姓名：张晓倩</li>
+          <li>学号：243817311829</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>联系我们</h4>
+        <ul>
+          <li>联系邮箱：<a href="mailto:834534880@qq.com">834534880@qq.com</a></li>
+          <li>技术支持：HTML + CSS + JavaScript（纯前端）</li>
+          <li>资料来源：中国非物质文化遗产网 · 国务院公布名录</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">©2026 薪火非遗馆 版权所有　|　本页面为课程教学演示作品，内容仅供学习参考</div>
+  </div>
+</footer>
+
+<!-- 返回顶部 -->
+<button class="back-top" id="backTop" aria-label="返回顶部">↑</button>
+
+<!-- 图片灯箱 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+  <button class="lb-close" id="lbClose" aria-label="关闭预览">✕</button>
+  <img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  <div class="lb-caption" id="lbCaption"></div>
+</div>
+
+<!-- 通用提示弹窗 -->
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-icon" id="modalIcon">✓</div>
+    <h4 id="modalTitle">提示</h4>
+    <p id="modalText">内容</p>
+    <button class="btn" id="modalOk">确 定</button>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>
